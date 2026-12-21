@@ -84,6 +84,39 @@ final class LabCatalogTests: XCTestCase {
         XCTAssertEqual(match.reference.id, "hemoglobin")
     }
 
+    func testSynonymsMatchSupplementableNutrientMarkers() throws {
+        let expected: [(line: String, id: String)] = [
+            ("transferrin saturation 12 %", "transferrinSaturation"),
+            ("iron saturation 12 %", "transferrinSaturation"),
+            ("tsat 12 %", "transferrinSaturation"),
+            ("насыщение трансферрина 12 %", "transferrinSaturation"),
+            ("zinc 70 ug/dl", "zinc"),
+            ("цинк 11.5 мкмоль/л", "zinc"),
+            ("selenium 95 ug/l", "selenium"),
+            ("селен 95 мкг/л", "selenium"),
+            ("vitamin c 0.9 mg/dl", "vitaminC"),
+            ("аскорбиновая кислота 0.9", "vitaminC"),
+            ("vitamin b6 45 nmol/l", "vitaminB6"),
+            ("витамин в6 45 нмоль/л", "vitaminB6")
+        ]
+        for (line, id) in expected {
+            let match = try XCTUnwrap(LabSynonyms.match(in: line), line)
+            XCTAssertEqual(match.reference.id, id, line)
+        }
+        // Plain serum iron and B12 still route to their own entries.
+        XCTAssertEqual(LabSynonyms.match(in: "iron 80 ug/dl")?.reference.id, "iron")
+        XCTAssertEqual(LabSynonyms.match(in: "vitamin b12 400 pg/ml")?.reference.id, "vitaminB12")
+    }
+
+    func testSupplementableNutrientUnitConversions() {
+        XCTAssertEqual(LabUnitConversion.convert(12, id: "zinc", searchText: "12 µmol/l"), 78.456, accuracy: 0.001)
+        XCTAssertEqual(LabUnitConversion.convert(50, id: "vitaminC", searchText: "50 µmol/l"), 0.8806, accuracy: 0.001)
+        XCTAssertEqual(LabUnitConversion.convert(9, id: "vitaminC", searchText: "9 mg/l"), 0.9, accuracy: 0.0001)
+        XCTAssertEqual(LabUnitConversion.convert(1.2, id: "selenium", searchText: "1.2 µmol/l"), 94.764, accuracy: 0.001)
+        XCTAssertEqual(LabUnitConversion.convert(10, id: "vitaminB6", searchText: "10 ng/ml"), 40.463, accuracy: 0.01)
+        XCTAssertEqual(LabUnitConversion.convert(45, id: "vitaminB6", searchText: "45 nmol/l"), 45)
+    }
+
     func testSynonymsMatchReturnsNilWhenNothingMatches() {
         XCTAssertNil(LabSynonyms.match(in: "patient name: john doe"))
     }

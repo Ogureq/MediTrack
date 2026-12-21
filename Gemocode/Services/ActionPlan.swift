@@ -19,7 +19,17 @@ import Foundation
 //
 // SAFETY INVARIANTS (binding):
 //  - Plan items exist ONLY for the whitelisted, supplement-addressable
-//    nutrient markers below. No other lab test ever produces a `PlanItem`.
+//    nutrient markers below: every catalog marker where a LOW value means a
+//    nutrient shortfall that an over-the-counter supplement corrects
+//    (vitamin D, iron via ferritin / serum iron / transferrin saturation,
+//    B12, folate, magnesium, zinc, selenium, vitamin C, vitamin B6). No
+//    other lab test ever produces a `PlanItem`.
+//  - Markers whose abnormal values need a clinician (kidney, liver, cardiac,
+//    thyroid, glucose, lipids, blood count, and electrolytes such as
+//    potassium, sodium, calcium and phosphorus) are deliberately NOT on the
+//    whitelist, even where an OTC product exists.
+//  - Doses stay within typical label ranges and at or below the adult
+//    tolerable upper intake levels (e.g. zinc ≤ 25 mg, vitamin B6 ≤ 10 mg).
 //  - Never a dose or timing suggestion for a prescription drug — `PlanItem`
 //    only ever wraps an OTC supplement keyed off a LOW lab value.
 //  - Never anything but "keep watching" for a HIGH value, even for a
@@ -37,6 +47,10 @@ enum SupplementForm: String, CaseIterable, Identifiable, Hashable {
     case vitaminB12
     case folate
     case magnesium
+    case zinc
+    case selenium
+    case vitaminC
+    case vitaminB6
 
     var id: String { rawValue }
 
@@ -50,6 +64,10 @@ enum SupplementForm: String, CaseIterable, Identifiable, Hashable {
         case .vitaminB12: "Vitamin B12"
         case .folate: "Folate"
         case .magnesium: "Magnesium"
+        case .zinc: "Zinc"
+        case .selenium: "Selenium"
+        case .vitaminC: "Vitamin C"
+        case .vitaminB6: "Vitamin B6"
         }
     }
 }
@@ -74,6 +92,8 @@ enum SupplementTiming {
     case withFattyMeal
     /// e.g. iron — better absorbed away from food, and vitamin C aids uptake.
     case emptyStomachWithVitaminC
+    /// e.g. zinc — taken with a meal to limit stomach upset.
+    case withFood
 }
 
 // MARK: - Plan items
@@ -186,8 +206,8 @@ struct ActionPlan {
     }
 
     /// Supplement-addressable nutrient markers only. Every other out-of-range
-    /// lab test — including a HIGH reading on one of these five — falls
-    /// through to `keepWatching` instead.
+    /// lab test — including a HIGH reading on one of these — falls through
+    /// to `keepWatching` instead.
     private static let supplementRules: [SupplementRule] = [
         SupplementRule(
             form: .vitaminD3,
@@ -197,7 +217,7 @@ struct ActionPlan {
         ),
         SupplementRule(
             form: .ironBisglycinate,
-            catalogIDs: ["ferritin", "iron"],
+            catalogIDs: ["ferritin", "iron", "transferrinSaturation"],
             doseLow: 18, doseHigh: 27, doseUnit: .mg,
             frequency: .everyOtherDay, timing: .emptyStomachWithVitaminC
         ),
@@ -218,6 +238,30 @@ struct ActionPlan {
             catalogIDs: ["magnesium"],
             doseLow: 200, doseHigh: 400, doseUnit: .mg,
             frequency: .daily, timing: .none
+        ),
+        SupplementRule(
+            form: .zinc,
+            catalogIDs: ["zinc"],
+            doseLow: 15, doseHigh: 25, doseUnit: .mg,
+            frequency: .daily, timing: .withFood
+        ),
+        SupplementRule(
+            form: .selenium,
+            catalogIDs: ["selenium"],
+            doseLow: 50, doseHigh: 100, doseUnit: .mcg,
+            frequency: .daily, timing: .none
+        ),
+        SupplementRule(
+            form: .vitaminC,
+            catalogIDs: ["vitaminC"],
+            doseLow: 100, doseHigh: 500, doseUnit: .mg,
+            frequency: .daily, timing: .none
+        ),
+        SupplementRule(
+            form: .vitaminB6,
+            catalogIDs: ["vitaminB6"],
+            doseLow: 2, doseHigh: 10, doseUnit: .mg,
+            frequency: .daily, timing: .none
         )
     ]
 
@@ -227,7 +271,9 @@ struct ActionPlan {
     /// so `RetestSchedule.intervalMonths(for:)` returns `nil` for them. This
     /// plan needs a retest anchor regardless, so it falls back to a
     /// conservative 3-month recheck — a commonly used follow-up window after
-    /// starting supplementation for a deficiency. Vitamin D and magnesium
+    /// starting supplementation for a deficiency. The same fallback covers
+    /// zinc, selenium, vitamin C, vitamin B6 and transferrin saturation,
+    /// which have no cadence either. Vitamin D and magnesium
     /// already have a real `RetestSchedule` cadence (12 months) and use that
     /// instead.
     private static let fallbackRetestMonths = 3
@@ -256,6 +302,13 @@ struct ActionPlan {
                 review.labSnapshots.first { $0.id == catalogID.lowercased() }
             }
             guard let snapshot = candidateSnapshots.first(where: { $0.status == .low || $0.status == .criticalLow }) else {
+                continue
+            }
+            // A HIGH sibling contradicts the deficiency story — e.g. low
+            // serum iron with high ferritin points at inflammation, not low
+            // iron stores, and extra iron could do harm. No supplement then;
+            // every out-of-range sibling falls through to keep-watching.
+            if candidateSnapshots.contains(where: { $0.status == .high || $0.status == .criticalHigh }) {
                 continue
             }
             handledIDs.insert(snapshot.id)

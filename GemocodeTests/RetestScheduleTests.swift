@@ -472,7 +472,7 @@ final class RetestScheduleTests: XCTestCase {
     func testTrackedTestCountMatchesIntervalCatalogAndDiffersFromLabCatalogCount() {
         XCTAssertEqual(RetestSchedule.trackedTestCount, RetestSchedule.intervalMonthsByCatalogID.count)
         XCTAssertEqual(RetestSchedule.trackedTestCount, 38)
-        XCTAssertEqual(LabCatalog.count, 46)
+        XCTAssertEqual(LabCatalog.count, 51)
         XCTAssertLessThan(RetestSchedule.trackedTestCount, LabCatalog.count)
     }
 }

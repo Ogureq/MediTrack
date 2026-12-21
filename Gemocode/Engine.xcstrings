@@ -6960,6 +6960,406 @@
           }
         }
       }
+    },
+    "lab.transferrinSaturation.name": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transferrin Saturation"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Насыщение трансферрина"
+          }
+        }
+      }
+    },
+    "lab.transferrinSaturation.shortName": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TSAT"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "НТЖ"
+          }
+        }
+      }
+    },
+    "lab.transferrinSaturation.lowMeaning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A low value is a common sign of iron deficiency. It is interpreted with ferritin and serum iron; iron supplements may help, discuss with a clinician."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Низкое значение — частый признак дефицита железа. Его оценивают вместе с ферритином и сывороточным железом; помочь могут препараты железа, обсудите это с врачом."
+          }
+        }
+      }
+    },
+    "lab.transferrinSaturation.highMeaning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A high value can follow iron supplements or a recent iron-rich meal, and persistent elevation can signal iron overload. Discuss with a clinician."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Высокое значение бывает после приёма препаратов железа или богатой железом еды, а стойкое повышение может указывать на перегрузку железом. Обсудите это с врачом."
+          }
+        }
+      }
+    },
+    "lab.transferrinSaturation.about": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transferrin saturation shows what share of the blood's iron-carrying protein is loaded with iron."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Насыщение трансферрина показывает, какая доля белка, переносящего железо в крови, загружена железом."
+          }
+        }
+      }
+    },
+    "lab.zinc.name": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zinc"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цинк"
+          }
+        }
+      }
+    },
+    "lab.zinc.shortName": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zinc"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цинк"
+          }
+        }
+      }
+    },
+    "lab.zinc.lowMeaning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A low value can follow low dietary intake, poor absorption, or inflammation, and can affect immunity, skin, and taste. Diet or zinc supplements may help; discuss with a clinician."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Низкое значение бывает при недостатке цинка в питании, плохом всасывании или воспалении и может влиять на иммунитет, кожу и вкус. Помочь могут питание или добавки цинка; обсудите это с врачом."
+          }
+        }
+      }
+    },
+    "lab.zinc.highMeaning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A high value is uncommon and usually reflects zinc supplements. Long-term high zinc intake can lower copper; review supplement use with a clinician."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Высокое значение встречается редко и обычно связано с приёмом добавок цинка. Длительный избыток цинка может снижать уровень меди; обсудите приём добавок с врачом."
+          }
+        }
+      }
+    },
+    "lab.zinc.about": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zinc is a trace mineral needed for immunity, wound healing, taste, and many enzymes."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цинк — микроэлемент, необходимый для иммунитета, заживления ран, вкуса и работы многих ферментов."
+          }
+        }
+      }
+    },
+    "lab.selenium.name": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selenium"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Селен"
+          }
+        }
+      }
+    },
+    "lab.selenium.shortName": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selenium"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Селен"
+          }
+        }
+      }
+    },
+    "lab.selenium.lowMeaning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A low value can follow low dietary intake, which depends on the soil where food is grown, and can affect thyroid and immune function. Diet or a selenium supplement may help; discuss with a clinician."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Низкое значение бывает при недостатке селена в питании, что зависит от почвы, на которой выращены продукты, и может влиять на щитовидную железу и иммунитет. Помочь могут питание или добавка селена; обсудите это с врачом."
+          }
+        }
+      }
+    },
+    "lab.selenium.highMeaning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A high value usually reflects supplements and can cause side effects such as hair and nail changes. Review supplement use with a clinician."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Высокое значение обычно связано с приёмом добавок и может вызывать побочные эффекты, например изменения волос и ногтей. Обсудите приём добавок с врачом."
+          }
+        }
+      }
+    },
+    "lab.selenium.about": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selenium is a trace mineral used by antioxidant enzymes and by the thyroid."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Селен — микроэлемент, который используют антиоксидантные ферменты и щитовидная железа."
+          }
+        }
+      }
+    },
+    "lab.vitaminC.name": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitamin C"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Витамин C"
+          }
+        }
+      }
+    },
+    "lab.vitaminC.shortName": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vit C"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вит. C"
+          }
+        }
+      }
+    },
+    "lab.vitaminC.lowMeaning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A low value usually reflects low intake of fruit and vegetables, and is more common in smokers. Diet or vitamin C supplements may help; discuss with a clinician."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Низкое значение обычно связано с недостатком фруктов и овощей в питании и чаще встречается у курящих. Помочь могут питание или добавки витамина C; обсудите это с врачом."
+          }
+        }
+      }
+    },
+    "lab.vitaminC.highMeaning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A high value usually reflects supplements and is rarely a concern. Review high-dose supplement use with a clinician."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Высокое значение обычно связано с приёмом добавок и редко вызывает беспокойство. Обсудите приём высоких доз с врачом."
+          }
+        }
+      }
+    },
+    "lab.vitaminC.about": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitamin C supports immunity, wound healing, and iron absorption from food."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Витамин C поддерживает иммунитет, заживление ран и усвоение железа из пищи."
+          }
+        }
+      }
+    },
+    "lab.vitaminB6.name": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitamin B6"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Витамин B6"
+          }
+        }
+      }
+    },
+    "lab.vitaminB6.shortName": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B6"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B6"
+          }
+        }
+      }
+    },
+    "lab.vitaminB6.lowMeaning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A low value can follow low intake, alcohol use, or certain medications, and can affect nerves and red-cell formation. Diet or a low-dose B6 supplement may help; discuss with a clinician."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Низкое значение бывает при недостатке в питании, употреблении алкоголя или приёме некоторых лекарств и может влиять на нервы и образование эритроцитов. Помочь могут питание или добавка B6 в низкой дозе; обсудите это с врачом."
+          }
+        }
+      }
+    },
+    "lab.vitaminB6.highMeaning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A high value usually reflects supplements. Long-term high B6 intake can damage nerves; review supplement use with a clinician."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Высокое значение обычно связано с приёмом добавок. Длительный избыток B6 может повреждать нервы; обсудите приём добавок с врачом."
+          }
+        }
+      }
+    },
+    "lab.vitaminB6.about": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitamin B6 (measured as pyridoxal 5'-phosphate) helps the body use protein and make red blood cells and neurotransmitters."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Витамин B6 (измеряется как пиридоксаль-5'-фосфат) помогает организму усваивать белок и создавать эритроциты и нейромедиаторы."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

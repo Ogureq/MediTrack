@@ -171,6 +171,116 @@ final class ActionPlanTests: XCTestCase {
         XCTAssertNil(RetestSchedule.intervalMonths(for: "ferritin"))
     }
 
+    // MARK: Every supplementable nutrient marker
+
+    /// One LOW value per newly whitelisted nutrient produces exactly one
+    /// plan item with that nutrient's label dose range, and no
+    /// keep-watching leftovers.
+    func testLowZincSeleniumVitaminCAndB6EachProduceTheirSupplement() throws {
+        let report = makeReport(date: fixedNow, results: [
+            (catalogID: "zinc", value: 45, unit: "µg/dL"),
+            (catalogID: "selenium", value: 50, unit: "µg/L"),
+            (catalogID: "vitaminC", value: 0.2, unit: "mg/dL"),
+            (catalogID: "vitaminB6", value: 12, unit: "nmol/L")
+        ])
+        try context.save()
+
+        let plan = ActionPlan.generate(review: review(reports: [report]), medications: [], now: fixedNow)
+
+        XCTAssertEqual(Set(plan.items.map(\.supplementForm)), [.zinc, .selenium, .vitaminC, .vitaminB6])
+        XCTAssertEqual(plan.items.count, 4)
+        XCTAssertTrue(plan.keepWatching.isEmpty)
+
+        let zinc = try XCTUnwrap(plan.items.first { $0.supplementForm == .zinc })
+        XCTAssertEqual(zinc.doseLow, 15)
+        XCTAssertEqual(zinc.doseHigh, 25)
+        XCTAssertEqual(zinc.doseUnit, .mg)
+        XCTAssertEqual(zinc.timing, .withFood)
+
+        let selenium = try XCTUnwrap(plan.items.first { $0.supplementForm == .selenium })
+        XCTAssertEqual(selenium.doseLow, 50)
+        XCTAssertEqual(selenium.doseHigh, 100)
+        XCTAssertEqual(selenium.doseUnit, .mcg)
+
+        let vitaminC = try XCTUnwrap(plan.items.first { $0.supplementForm == .vitaminC })
+        XCTAssertEqual(vitaminC.doseLow, 100)
+        XCTAssertEqual(vitaminC.doseHigh, 500)
+        XCTAssertEqual(vitaminC.doseUnit, .mg)
+
+        // Stays under the 12 mg/day adult upper level for vitamin B6.
+        let vitaminB6 = try XCTUnwrap(plan.items.first { $0.supplementForm == .vitaminB6 })
+        XCTAssertEqual(vitaminB6.doseLow, 2)
+        XCTAssertEqual(vitaminB6.doseHigh, 10)
+        XCTAssertEqual(vitaminB6.doseUnit, .mg)
+
+        let expectedRetest = try XCTUnwrap(Calendar.current.date(byAdding: .month, value: 3, to: fixedNow))
+        XCTAssertTrue(plan.items.allSatisfy { $0.suggestedRetestDate == expectedRetest })
+    }
+
+    func testLowTransferrinSaturationAloneProducesIronPlanItem() throws {
+        let report = makeReport(date: fixedNow, results: [
+            (catalogID: "transferrinSaturation", value: 8, unit: "%")
+        ])
+        try context.save()
+
+        let plan = ActionPlan.generate(review: review(reports: [report]), medications: [], now: fixedNow)
+
+        XCTAssertEqual(plan.items.count, 1)
+        XCTAssertEqual(plan.items.first?.supplementForm, .ironBisglycinate)
+        XCTAssertEqual(plan.items.first?.labTestID, "transferrinsaturation")
+        XCTAssertTrue(plan.keepWatching.isEmpty)
+    }
+
+    /// Low serum iron next to HIGH ferritin is not an iron-deficiency
+    /// picture, so no iron is suggested and both markers are only watched.
+    func testLowIronWithHighFerritinProducesNoIronSupplement() throws {
+        let report = makeReport(date: fixedNow, results: [
+            (catalogID: "iron", value: 30, unit: "µg/dL"),
+            (catalogID: "ferritin", value: 900, unit: "ng/mL")
+        ])
+        try context.save()
+
+        let plan = ActionPlan.generate(review: review(reports: [report]), medications: [], now: fixedNow)
+
+        XCTAssertTrue(plan.items.isEmpty)
+        XCTAssertEqual(Set(plan.keepWatching.map(\.labTestID)), ["iron", "ferritin"])
+    }
+
+    /// A HIGH reading on a supplementable nutrient is never a supplement.
+    func testHighZincAndHighSeleniumAreKeepWatchingOnly() throws {
+        let report = makeReport(date: fixedNow, results: [
+            (catalogID: "zinc", value: 180, unit: "µg/dL"),
+            (catalogID: "selenium", value: 260, unit: "µg/L")
+        ])
+        try context.save()
+
+        let plan = ActionPlan.generate(review: review(reports: [report]), medications: [], now: fixedNow)
+
+        XCTAssertTrue(plan.items.isEmpty)
+        XCTAssertEqual(Set(plan.keepWatching.map(\.labTestID)), ["zinc", "selenium"])
+    }
+
+    /// Markers that need a clinician stay off the whitelist even when LOW
+    /// and even where an over-the-counter product exists.
+    func testDoctorOnlyMarkersNeverProduceSupplements() throws {
+        let report = makeReport(date: fixedNow, results: [
+            (catalogID: "potassium", value: 3.0, unit: "mEq/L"),
+            (catalogID: "calcium", value: 7.9, unit: "mg/dL"),
+            (catalogID: "sodium", value: 130, unit: "mEq/L"),
+            (catalogID: "hemoglobin", value: 10.0, unit: "g/dL"),
+            (catalogID: "albumin", value: 2.9, unit: "g/dL"),
+            (catalogID: "creatinine", value: 2.4, unit: "mg/dL"),
+            (catalogID: "alt", value: 140, unit: "U/L"),
+            (catalogID: "tsh", value: 9.0, unit: "mIU/L")
+        ])
+        try context.save()
+
+        let plan = ActionPlan.generate(review: review(reports: [report]), medications: [], now: fixedNow)
+
+        XCTAssertTrue(plan.items.isEmpty)
+        XCTAssertEqual(plan.keepWatching.count, 8)
+    }
+
     // MARK: High HbA1c — keep watching only, never a supplement
 
     func testHighHbA1cProducesKeepWatchingOnlyNoSupplement() throws {
@@ -198,7 +308,7 @@ final class ActionPlanTests: XCTestCase {
     /// `MedicationInteractions`'s rule table currently has no entries keyed
     /// to iron, magnesium, vitamin D, B12, or folate tokens (only a dormant
     /// "levothyroxine" synonym with no paired rule — confirmed by reading
-    /// the full rule table), so no combination of our five whitelisted
+    /// the full rule table), so no combination of our whitelisted
     /// supplements can produce a hit without editing that file, which is out
     /// of scope here. This test instead proves the check plumbing end to
     /// end: a real, pre-existing rule (warfarin + NSAID, already covered by

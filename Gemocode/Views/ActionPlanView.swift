@@ -456,6 +456,10 @@ struct ActionPlanView: View {
         case .vitaminB12: String(localized: "Vitamin B12")
         case .folate: String(localized: "Folate")
         case .magnesium: String(localized: "Magnesium")
+        case .zinc: String(localized: "Zinc")
+        case .selenium: String(localized: "Selenium")
+        case .vitaminC: String(localized: "Vitamin C")
+        case .vitaminB6: String(localized: "Vitamin B6")
         }
     }
 
@@ -471,6 +475,7 @@ struct ActionPlanView: View {
         case .none: nil
         case .withFattyMeal: String(localized: "with a fatty meal")
         case .emptyStomachWithVitaminC: String(localized: "empty stomach + vitamin C")
+        case .withFood: String(localized: "with food")
         }
     }
 

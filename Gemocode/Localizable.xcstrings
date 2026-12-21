@@ -8139,6 +8139,16 @@
         }
       }
     },
+    "Selenium": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Селен"
+          }
+        }
+      }
+    },
     "Send message": {
       "localizations": {
         "ru": {
@@ -9729,6 +9739,26 @@
         }
       }
     },
+    "Vitamin B6": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Витамин B6"
+          }
+        }
+      }
+    },
+    "Vitamin C": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Витамин C"
+          }
+        }
+      }
+    },
     "Vitamin D": {
       "localizations": {
         "ru": {
@@ -10409,6 +10439,16 @@
         }
       }
     },
+    "Zinc": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цинк"
+          }
+        }
+      }
+    },
     "all time": {
       "localizations": {
         "ru": {
@@ -10895,6 +10935,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "с жирной пищей"
+          }
+        }
+      }
+    },
+    "with food": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "во время еды"
           }
         }
       }

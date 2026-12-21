@@ -341,6 +341,15 @@ enum LabUnitConversion {
         "totalBilirubin": [Rule(tokens: ["µmol/l", "umol/l", "мкмоль/л"], multiplier: 1 / 17.104)],
         "uricAcid": [Rule(tokens: ["µmol/l", "umol/l", "мкмоль/л"], multiplier: 1 / 59.48)],
         "iron": [Rule(tokens: ["µmol/l", "umol/l", "мкмоль/л"], multiplier: 5.585)],
+        // Supplement-addressable nutrients (molar masses: zinc 65.38,
+        // ascorbic acid 176.12, selenium 78.97, pyridoxal 5'-phosphate 247.14).
+        "zinc": [Rule(tokens: ["µmol/l", "umol/l", "мкмоль/л"], multiplier: 6.538)],
+        "vitaminC": [
+            Rule(tokens: ["µmol/l", "umol/l", "мкмоль/л"], multiplier: 176.12 / 10_000),
+            Rule(tokens: ["mg/l", "мг/л"], multiplier: 0.1)
+        ],
+        "selenium": [Rule(tokens: ["µmol/l", "umol/l", "мкмоль/л"], multiplier: 78.97)],
+        "vitaminB6": [Rule(tokens: ["ng/ml", "нг/мл", "µg/l", "ug/l", "мкг/л"], multiplier: 1 / 0.24714)],
 
         // g/L -> g/dL (divide by 10).
         "hemoglobin": [Rule(tokens: ["g/l", "г/л"], multiplier: 0.1)],

@@ -349,7 +349,7 @@ extension RetestSchedule {
 
     /// Number of catalog tests with a suggested re-test cadence — i.e. the
     /// tests that can ever appear as a `RetestItem` (currently 38). This is
-    /// NOT the "46 tests tracked" figure the design shows; that one is
+    /// NOT the "51 tests tracked" figure the design shows; that one is
     /// `LabCatalog.count`, the full reference catalog regardless of whether
     /// a test has a re-test cadence. Kept as a separate constant rather than
     /// reusing `LabCatalog.count` so the two meanings don't get confused at

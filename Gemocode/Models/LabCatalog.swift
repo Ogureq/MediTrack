@@ -811,6 +811,82 @@ enum LabCatalog {
             about: String(localized: "lab.tibc.about", defaultValue: "TIBC measures the blood's total capacity to bind and transport iron, reflecting iron status.", table: "Engine"),
             requiresFasting: true
         ),
+        LabReference(
+            id: "transferrinSaturation",
+            name: String(localized: "lab.transferrinSaturation.name", defaultValue: "Transferrin Saturation", table: "Engine"),
+            shortName: String(localized: "lab.transferrinSaturation.shortName", defaultValue: "TSAT", table: "Engine"),
+            unit: "%",
+            category: .vitaminsMinerals,
+            maleRange: 20...50,
+            femaleRange: 15...50,
+            commonRange: nil,
+            criticalLow: nil,
+            criticalHigh: nil,
+            lowMeaning: String(localized: "lab.transferrinSaturation.lowMeaning", defaultValue: "A low value is a common sign of iron deficiency. It is interpreted with ferritin and serum iron; iron supplements may help, discuss with a clinician.", table: "Engine"),
+            highMeaning: String(localized: "lab.transferrinSaturation.highMeaning", defaultValue: "A high value can follow iron supplements or a recent iron-rich meal, and persistent elevation can signal iron overload. Discuss with a clinician.", table: "Engine"),
+            about: String(localized: "lab.transferrinSaturation.about", defaultValue: "Transferrin saturation shows what share of the blood's iron-carrying protein is loaded with iron.", table: "Engine"),
+            requiresFasting: true
+        ),
+        LabReference(
+            id: "zinc",
+            name: String(localized: "lab.zinc.name", defaultValue: "Zinc", table: "Engine"),
+            shortName: String(localized: "lab.zinc.shortName", defaultValue: "Zinc", table: "Engine"),
+            unit: "µg/dL",
+            category: .vitaminsMinerals,
+            maleRange: nil,
+            femaleRange: nil,
+            commonRange: 60...106,
+            criticalLow: nil,
+            criticalHigh: nil,
+            lowMeaning: String(localized: "lab.zinc.lowMeaning", defaultValue: "A low value can follow low dietary intake, poor absorption, or inflammation, and can affect immunity, skin, and taste. Diet or zinc supplements may help; discuss with a clinician.", table: "Engine"),
+            highMeaning: String(localized: "lab.zinc.highMeaning", defaultValue: "A high value is uncommon and usually reflects zinc supplements. Long-term high zinc intake can lower copper; review supplement use with a clinician.", table: "Engine"),
+            about: String(localized: "lab.zinc.about", defaultValue: "Zinc is a trace mineral needed for immunity, wound healing, taste, and many enzymes.", table: "Engine")
+        ),
+        LabReference(
+            id: "selenium",
+            name: String(localized: "lab.selenium.name", defaultValue: "Selenium", table: "Engine"),
+            shortName: String(localized: "lab.selenium.shortName", defaultValue: "Selenium", table: "Engine"),
+            unit: "µg/L",
+            category: .vitaminsMinerals,
+            maleRange: nil,
+            femaleRange: nil,
+            commonRange: 70...150,
+            criticalLow: nil,
+            criticalHigh: nil,
+            lowMeaning: String(localized: "lab.selenium.lowMeaning", defaultValue: "A low value can follow low dietary intake, which depends on the soil where food is grown, and can affect thyroid and immune function. Diet or a selenium supplement may help; discuss with a clinician.", table: "Engine"),
+            highMeaning: String(localized: "lab.selenium.highMeaning", defaultValue: "A high value usually reflects supplements and can cause side effects such as hair and nail changes. Review supplement use with a clinician.", table: "Engine"),
+            about: String(localized: "lab.selenium.about", defaultValue: "Selenium is a trace mineral used by antioxidant enzymes and by the thyroid.", table: "Engine")
+        ),
+        LabReference(
+            id: "vitaminC",
+            name: String(localized: "lab.vitaminC.name", defaultValue: "Vitamin C", table: "Engine"),
+            shortName: String(localized: "lab.vitaminC.shortName", defaultValue: "Vit C", table: "Engine"),
+            unit: "mg/dL",
+            category: .vitaminsMinerals,
+            maleRange: nil,
+            femaleRange: nil,
+            commonRange: 0.4...2.0,
+            criticalLow: nil,
+            criticalHigh: nil,
+            lowMeaning: String(localized: "lab.vitaminC.lowMeaning", defaultValue: "A low value usually reflects low intake of fruit and vegetables, and is more common in smokers. Diet or vitamin C supplements may help; discuss with a clinician.", table: "Engine"),
+            highMeaning: String(localized: "lab.vitaminC.highMeaning", defaultValue: "A high value usually reflects supplements and is rarely a concern. Review high-dose supplement use with a clinician.", table: "Engine"),
+            about: String(localized: "lab.vitaminC.about", defaultValue: "Vitamin C supports immunity, wound healing, and iron absorption from food.", table: "Engine")
+        ),
+        LabReference(
+            id: "vitaminB6",
+            name: String(localized: "lab.vitaminB6.name", defaultValue: "Vitamin B6", table: "Engine"),
+            shortName: String(localized: "lab.vitaminB6.shortName", defaultValue: "B6", table: "Engine"),
+            unit: "nmol/L",
+            category: .vitaminsMinerals,
+            maleRange: nil,
+            femaleRange: nil,
+            commonRange: 20...125,
+            criticalLow: nil,
+            criticalHigh: nil,
+            lowMeaning: String(localized: "lab.vitaminB6.lowMeaning", defaultValue: "A low value can follow low intake, alcohol use, or certain medications, and can affect nerves and red-cell formation. Diet or a low-dose B6 supplement may help; discuss with a clinician.", table: "Engine"),
+            highMeaning: String(localized: "lab.vitaminB6.highMeaning", defaultValue: "A high value usually reflects supplements. Long-term high B6 intake can damage nerves; review supplement use with a clinician.", table: "Engine"),
+            about: String(localized: "lab.vitaminB6.about", defaultValue: "Vitamin B6 (measured as pyridoxal 5'-phosphate) helps the body use protein and make red blood cells and neurotransmitters.", table: "Engine")
+        ),
 
         // MARK: Inflammation
 
@@ -876,7 +952,7 @@ enum LabCatalog {
         tests.filter { $0.category == category }
     }
 
-    /// Total number of tests in the catalog — the "46 tests tracked" figure.
+    /// Total number of tests in the catalog — the "51 tests tracked" figure.
     /// Distinct from `RetestSchedule.trackedTestCount`, which counts only the
     /// smaller subset of catalog tests that have a suggested re-test cadence
     /// (currently 38); this counts every reference test in `LabCatalog`,

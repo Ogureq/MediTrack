@@ -103,7 +103,7 @@ PRIVATE BY ARCHITECTURE
 
 GEMOCODE PREMIUM — $14.99/MONTH
 • Unlimited lab report scanning: on-device text recognition finds the
-  values, matches them against 46 common tests with reference ranges, and
+  values, matches them against 51 common tests with reference ranges, and
   builds your history automatically
 • Unlimited AI health reports, plus chat about your results
 • AI-assisted entry — type one messy sentence ("headache since lunch,

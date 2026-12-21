@@ -273,11 +273,34 @@ enum LabSynonyms {
             "железо", "сывороточное железо", // ru
             "demir" // tr
         ],
-        // Transferrin saturation ("TSAT", "% saturation") appears on some UK
-        // iron panels but has no corresponding entry in `LabCatalog` — it is
-        // NOT added here. Adding an alias without a matching catalog id would
-        // have nowhere to route the match, so per the task's own instruction
-        // ("only for tests that EXIST in LabCatalog"), this one is skipped.
+        "transferrinSaturation": [
+            "transferrin sat", "iron saturation", "saturation of transferrin",
+            "насыщение трансферрина", "насыщение трансферрина железом",
+            "коэффициент насыщения трансферрина", "кнт", // ru
+            "transferrin satürasyonu", "transferrin saturasyonu" // tr
+        ],
+        // zinc / selenium: catalog names cover English; "Zn"/"Se" short
+        // forms are under three characters and never auto-match.
+        "zinc": [
+            "serum zinc",
+            "цинк", // ru
+            "çinko", "cinko" // tr
+        ],
+        "selenium": [
+            "serum selenium",
+            "селен", // ru
+            "selenyum" // tr
+        ],
+        "vitaminC": [
+            "ascorbic acid", "ascorbate",
+            "витамин c", "витамин с", "аскорбиновая кислота", // ru (latin + cyrillic "с")
+            "c vitamini", "askorbik asit" // tr
+        ],
+        "vitaminB6": [
+            "vit b6", "pyridoxal", "pyridoxal 5-phosphate", "pyridoxal phosphate", "pyridoxine",
+            "витамин b6", "витамин в6", "пиридоксин", "пиридоксаль", // ru
+            "b6 vitamini" // tr
+        ],
 
         // MARK: Inflammation
         "crp": [
