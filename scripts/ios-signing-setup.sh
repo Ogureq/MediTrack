@@ -26,7 +26,16 @@ case "${1:-}" in
     else
       openssl genrsa -out "$DIR/dist.key" 2048
     fi
-    MSYS_NO_PATHCONV=1 openssl req -new -key "$DIR/dist.key" -out "$DIR/dist.csr" \
+    # MSYS_NO_PATHCONV keeps Git Bash from mangling the "/CN=..." subject,
+    # but it also stops path conversion, so hand openssl Windows-style
+    # paths there (cygpath exists only in Git Bash / MSYS).
+    KEY_PATH="$DIR/dist.key"
+    CSR_PATH="$DIR/dist.csr"
+    if command -v cygpath >/dev/null 2>&1; then
+      KEY_PATH="$(cygpath -m "$KEY_PATH")"
+      CSR_PATH="$(cygpath -m "$CSR_PATH")"
+    fi
+    MSYS_NO_PATHCONV=1 openssl req -new -key "$KEY_PATH" -out "$CSR_PATH" \
       -subj "/CN=Gemocode Distribution"
     echo
     echo "Done. Upload this file to Apple when creating the certificate:"
