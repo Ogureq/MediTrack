@@ -1,0 +1,35 @@
+name: Release build check
+
+# Proves the app compiles the way a shipping build does: Release
+# configuration, real-device SDK, on the Xcode version App Store Connect
+# accepts. Unsigned, so it needs no secrets — run it before spending time on
+# certificates. The regular CI only ever builds Debug for the simulator.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  release-build:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: xcodebuild -version
+
+      - name: Build Release for device (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Gemocode.xcodeproj -scheme Gemocode -configuration Release \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$RUNNER_TEMP/build.log" | grep -E "error:|BUILD" || true
+          grep -q "BUILD SUCCEEDED" "$RUNNER_TEMP/build.log"
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-build-log
+          path: ${{ runner.temp }}/build.log
